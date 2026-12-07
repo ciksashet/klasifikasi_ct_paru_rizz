@@ -182,17 +182,7 @@ if menu == "Dashboard":
 
     custom_divider()
 
-    st.info(
-        """
-        Aplikasi ini merupakan prototipe penelitian
-        untuk keperluan pembelajaran dan pengembangan
-        metode klasifikasi citra medis.
-
-        Hasil klasifikasi tidak dapat digunakan sebagai
-        diagnosis medis atau pengganti pemeriksaan
-        oleh tenaga medis profesional.
-        """
-    )
+   
 
 
 # ============================================================
@@ -495,22 +485,12 @@ elif menu == "Informasi Model":
 
     st.caption(
         """
-        Nilai evaluasi tersebut merupakan hasil pengujian
-        pada pembagian data pasien 80:20 dengan random state 42.
+        Pembagian data pasien 80:20.
         Jumlah data uji adalah 240 citra dan 18 pasien.
         """
     )
 
     custom_divider()
-
-    st.warning(
-        """
-        Model ini masih merupakan prototipe penelitian.
-        Evaluasi dilakukan pada dataset yang digunakan
-        dalam proyek dan belum membuktikan performa
-        pada data klinis eksternal.
-        """
-    )
 
 
 # ============================================================
