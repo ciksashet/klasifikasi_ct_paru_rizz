@@ -59,10 +59,10 @@ def get_model():
 st.title("🫁 LungCT Classifier - Tugas Besar")
 
 st.caption(
-    "Mata Kuliah Simulasi & Pemodelan Fisika"
-    "Sistem Klasifikasi Citra CT Paru Berbasis Web"
-    "Menggunakan Ekstraksi Fitur dan SVM Linear"
-)
+    "Mata Kuliah Simulasi & Pemodelan Fisika")
+st.caption("Sistem Klasifikasi Citra CT Paru Berbasis Web"
+          "Menggunakan Ekstraksi Fitur dan SVM Linear")
+          )
 
 st.divider()
 
