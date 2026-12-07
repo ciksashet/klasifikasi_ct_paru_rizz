@@ -62,7 +62,7 @@ st.caption(
     "Mata Kuliah Simulasi & Pemodelan Fisika")
 st.caption("Sistem Klasifikasi Citra CT Paru Berbasis Web"
           "Menggunakan Ekstraksi Fitur dan SVM Linear")
-          )
+          
 
 st.divider()
 
