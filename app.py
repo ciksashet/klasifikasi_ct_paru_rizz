@@ -1,0 +1,479 @@
+
+import streamlit as st
+from PIL import Image
+from io import BytesIO
+
+from inference_module import load_model, classify_uploaded_image
+
+
+# ============================================================
+# 1. KONFIGURASI APLIKASI
+# ============================================================
+
+st.set_page_config(
+    page_title="LungCT Classifier by Rizal",
+    page_icon="🫁",
+    layout="wide"
+)
+
+
+# ============================================================
+# 2. MEMUAT MODEL
+# ============================================================
+
+@st.cache_resource
+def get_model():
+    return load_model()
+
+
+# ============================================================
+# 3. HEADER
+# ============================================================
+
+st.title("🫁 LungCT Classifier")
+
+st.caption(
+    "Sistem Klasifikasi Citra CT Paru "
+    "Menggunakan Ekstraksi Fitur dan SVM Linear"
+)
+
+st.divider()
+
+
+# ============================================================
+# 4. SIDEBAR NAVIGASI
+# ============================================================
+
+with st.sidebar:
+
+    st.header("Navigasi")
+
+    menu = st.radio(
+        "Pilih halaman",
+        [
+            "Dashboard",
+            "Klasifikasi CT",
+            "Informasi Model"
+        ]
+    )
+
+    st.divider()
+
+    st.caption("Project Based - Tugas Besar")
+    st.caption("Klasifikasi Citra CT Paru")
+
+    st.divider()
+
+    st.caption("Model: SVM Linear")
+    st.caption("Class Weight: Balanced")
+
+
+# ============================================================
+# 5. DASHBOARD
+# ============================================================
+
+if menu == "Dashboard":
+
+    st.subheader("Dashboard")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Algoritma",
+        "SVM Linear"
+    )
+
+    col2.metric(
+        "Jumlah Kelas",
+        "3"
+    )
+
+    col3.metric(
+        "Tingkat Noise",
+        "0%"
+    )
+
+    st.divider()
+
+    st.markdown("### Tentang Aplikasi")
+
+    st.write(
+        """
+        LungCT Classifier merupakan aplikasi prototipe
+        penelitian yang dikembangkan untuk melakukan
+        klasifikasi citra CT paru ke dalam tiga kategori,
+        yaitu Normal, Benign, dan Malignant.
+
+        Sistem menggunakan tahapan preprocessing citra,
+        segmentasi paru, ekstraksi fitur citra, dan
+        klasifikasi menggunakan algoritma
+        Support Vector Machine (SVM) Linear.
+        """
+    )
+
+    st.markdown("### Alur Pengolahan Citra")
+
+    steps = [
+        "Upload citra CT paru",
+        "Preprocessing citra (grayscale, resize, normalisasi)",
+        "Segmentasi paru",
+        "Ekstraksi 34 fitur citra",
+        "Klasifikasi menggunakan SVM Linear Balanced",
+        "Menampilkan hasil klasifikasi"
+    ]
+
+    for i, step in enumerate(steps, start=1):
+        st.write(f"**{i}.** {step}")
+
+    st.divider()
+
+    st.info(
+        """
+        Aplikasi ini merupakan prototipe penelitian
+        untuk keperluan pembelajaran dan pengembangan
+        metode klasifikasi citra medis.
+
+        Hasil klasifikasi tidak dapat digunakan sebagai
+        diagnosis medis atau pengganti pemeriksaan
+        oleh tenaga medis profesional.
+        """
+    )
+
+
+# ============================================================
+# 6. KLASIFIKASI CITRA CT
+# ============================================================
+
+elif menu == "Klasifikasi CT":
+
+    st.subheader("Klasifikasi Citra CT Paru")
+
+    st.write(
+        "Unggah citra CT paru untuk dilakukan "
+        "preprocessing, segmentasi, ekstraksi fitur, "
+        "dan klasifikasi menggunakan model SVM."
+    )
+
+    uploaded_file = st.file_uploader(
+        "Unggah citra CT paru",
+        type=["png", "jpg", "jpeg"],
+        help="Format yang didukung: PNG, JPG, dan JPEG."
+    )
+
+    if uploaded_file is not None:
+
+        # Membaca file upload
+        file_bytes = uploaded_file.getvalue()
+
+        image = Image.open(
+            BytesIO(file_bytes)
+        )
+
+        original_mode = image.mode
+        original_size = image.size
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            st.markdown("#### Citra Input")
+
+            st.image(
+                image,
+                caption="Citra CT paru yang diunggah",
+                use_container_width=True
+            )
+
+        with col2:
+
+            st.markdown("#### Informasi Citra")
+
+            st.write(f"**Nama file:** {uploaded_file.name}")
+
+            st.write(
+                f"**Ukuran:** {original_size[0]} × "
+                f"{original_size[1]} piksel"
+            )
+
+            st.write(
+                f"**Mode warna:** {original_mode}"
+            )
+
+            st.write(
+                f"**Format:** {image.format}"
+            )
+
+        st.divider()
+
+        # Tombol proses klasifikasi
+        if st.button(
+            "🔍 Proses Citra",
+            type="primary",
+            use_container_width=True
+        ):
+
+            try:
+
+                with st.spinner(
+                    "Sedang memproses citra CT..."
+                ):
+
+                    # Memuat model dan daftar fitur
+                    model, feature_columns = get_model()
+
+                    # Menjalankan seluruh pipeline inferensi
+                    result = classify_uploaded_image(
+                        BytesIO(file_bytes),
+                        model,
+                        feature_columns
+                    )
+
+                st.success(
+                    "Proses klasifikasi berhasil diselesaikan."
+                )
+
+                st.divider()
+
+                # ----------------------------------------
+                # HASIL KLASIFIKASI
+                # ----------------------------------------
+
+                st.markdown("### Hasil Klasifikasi")
+
+                prediction = result["prediction"]
+
+                if prediction == "Normal":
+
+                    st.success(
+                        f"**Hasil prediksi: {prediction}**"
+                    )
+
+                elif prediction == "Benign":
+
+                    st.warning(
+                        f"**Hasil prediksi: {prediction}**"
+                    )
+
+                elif prediction == "Malignant":
+
+                    st.error(
+                        f"**Hasil prediksi: {prediction}**"
+                    )
+
+                st.caption(
+                    "Hasil ini merupakan keluaran model "
+                    "klasifikasi eksperimental, bukan diagnosis medis."
+                )
+
+                st.divider()
+
+                # ----------------------------------------
+                # HASIL SEGMENTASI
+                # ----------------------------------------
+
+                st.markdown("### Hasil Pengolahan Citra")
+
+                col1, col2, col3 = st.columns(3)
+
+                with col1:
+
+                    st.markdown("#### Citra Asli")
+
+                    st.image(
+                        result["original_image"],
+                        use_container_width=True,
+                        clamp=True
+                    )
+
+                with col2:
+
+                    st.markdown("#### Hasil Segmentasi")
+
+                    st.image(
+                        result["segmented_image"],
+                        use_container_width=True,
+                        clamp=True
+                    )
+
+                with col3:
+
+                    st.markdown("#### Lung Mask")
+
+                    st.image(
+                        result["lung_mask"],
+                        use_container_width=True,
+                        clamp=True
+                    )
+
+                st.write(
+                    "**Jumlah komponen segmentasi:**",
+                    result["component_count"]
+                )
+
+                st.divider()
+
+                # ----------------------------------------
+                # INFORMASI FITUR
+                # ----------------------------------------
+
+                with st.expander(
+                    "Lihat 34 fitur hasil ekstraksi"
+                ):
+
+                    st.dataframe(
+                        result["features"].T.rename(
+                            columns={0: "Nilai"}
+                        ),
+                        use_container_width=True
+                    )
+
+                st.divider()
+
+                st.info(
+                    """
+                    Catatan: Klasifikasi dilakukan terhadap
+                    satu citra CT yang diunggah. Hasil ini
+                    tidak mewakili diagnosis keseluruhan
+                    pasien dan tidak menggunakan agregasi
+                    beberapa irisan CT.
+                    """
+                )
+
+            except Exception as e:
+
+                st.error(
+                    f"Terjadi kesalahan saat memproses citra: {e}"
+                )
+
+                st.warning(
+                    """
+                    Periksa kembali format citra, keberhasilan
+                    segmentasi, kesesuaian fitur, serta file
+                    model yang digunakan.
+                    """
+                )
+
+    else:
+
+        st.info(
+            "Silakan unggah citra CT paru terlebih dahulu."
+        )
+
+
+# ============================================================
+# 7. INFORMASI MODEL
+# ============================================================
+
+elif menu == "Informasi Model":
+
+    st.subheader("Informasi Model Klasifikasi")
+
+    st.markdown("### Algoritma")
+
+    st.write(
+        """
+        Model klasifikasi menggunakan Support Vector Machine
+        (SVM) dengan kernel Linear dan strategi One-vs-One
+        untuk klasifikasi tiga kelas.
+        """
+    )
+
+    st.markdown("### Konfigurasi Model")
+
+    model_information = {
+        "Algoritma": "Support Vector Machine",
+        "Kernel": "Linear",
+        "Strategi Multikelas": "One-vs-One",
+        "Parameter C": "1.0",
+        "Class Weight": "Balanced",
+        "Jumlah Fitur": "34",
+        "Data Pelatihan": "Noise 0%",
+        "Jumlah Kelas": "3"
+    }
+
+    for key, value in model_information.items():
+
+        col1, col2 = st.columns([1, 2])
+
+        with col1:
+            st.write(f"**{key}**")
+
+        with col2:
+            st.write(value)
+
+    st.divider()
+
+    st.markdown("### Tahapan Pengolahan Citra")
+
+    methods = [
+        "Preprocessing citra grayscale",
+        "Resize citra menjadi 256 × 256 piksel",
+        "Normalisasi intensitas citra",
+        "Segmentasi menggunakan thresholding dan operasi morfologi",
+        "Ekstraksi First-Order Statistical Features (12 fitur)",
+        "Ekstraksi Gray-Level Co-occurrence Matrix / GLCM (6 fitur)",
+        "Ekstraksi Local Binary Pattern / LBP (10 fitur)",
+        "Ekstraksi Shape Features (6 fitur)",
+        "Standardisasi fitur menggunakan StandardScaler",
+        "Klasifikasi menggunakan SVM Linear Balanced"
+    ]
+
+    for i, method in enumerate(methods, start=1):
+
+        st.write(f"{i}. {method}")
+
+    st.divider()
+
+    st.markdown("### Kategori Klasifikasi")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.success("Normal")
+    col2.warning("Benign")
+    col3.error("Malignant")
+
+    st.divider()
+
+    st.markdown("### Evaluasi Model")
+
+    col1, col2 = st.columns(2)
+
+    col1.metric(
+        "Akurasi Tingkat Citra",
+        "90,83%"
+    )
+
+    col2.metric(
+        "Akurasi Tingkat Pasien",
+        "94,44%"
+    )
+
+    st.caption(
+        """
+        Nilai evaluasi tersebut merupakan hasil pengujian
+        pada pembagian data pasien 80:20 dengan random state 42.
+        Jumlah data uji adalah 240 citra dan 18 pasien.
+        """
+    )
+
+    st.divider()
+
+    st.warning(
+        """
+        Model ini masih merupakan prototipe penelitian.
+        Evaluasi dilakukan pada dataset yang digunakan
+        dalam proyek dan belum membuktikan performa
+        pada data klinis eksternal.
+        """
+    )
+
+
+# ============================================================
+# 8. FOOTER
+# ============================================================
+
+st.divider()
+
+st.caption(
+    "LungCT Classifier | Project Based - Klasifikasi Citra CT Paru"
+)
