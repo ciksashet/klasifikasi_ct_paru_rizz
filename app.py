@@ -366,17 +366,7 @@ elif menu == "Klasifikasi CT":
                         use_container_width=True
                     )
 
-                custom_divider()
-
-                st.info(
-                    """
-                    Catatan: Klasifikasi dilakukan terhadap
-                    satu citra CT yang diunggah. Hasil ini
-                    tidak mewakili diagnosis keseluruhan
-                    pasien dan tidak menggunakan agregasi
-                    beberapa irisan CT.
-                    """
-                )
+                
 
             except Exception as e:
 
