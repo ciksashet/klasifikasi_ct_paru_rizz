@@ -25,7 +25,7 @@ st.markdown("""
         border: 1px solid rgba(255, 255, 255, 0.1);
         padding: 15px 20px;
         border-radius: 12px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
     }
 
     /* Membuat tombol utama lebih membulat dan modern */
@@ -56,10 +56,11 @@ def get_model():
 # 3. HEADER
 # ============================================================
 
-st.title("🫁 LungCT Classifier")
+st.title("🫁 LungCT Classifier - Tugas Besar")
 
 st.caption(
-    "Sistem Klasifikasi Citra CT Paru "
+    "Mata Kuliah Simulasi & Pemodelan Fisika"
+    "Sistem Klasifikasi Citra CT Paru Berbasis Web"
     "Menggunakan Ekstraksi Fitur dan SVM Linear"
 )
 
