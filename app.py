@@ -81,30 +81,31 @@ custom_divider()
 # ============================================================
 # 4. SIDEBAR NAVIGASI
 # ============================================================
-
 with st.sidebar:
+    st.markdown("## 🫁 LungCT AI")
+    st.caption("Sistem Klasifikasi Citra Medis")
+    st.divider()
 
-    st.header("Navigasi")
-
-    menu = st.radio(
-        "Pilih halaman",
-        [
-            "Dashboard",
-            "Klasifikasi CT",
-            "Informasi Model"
-        ]
+    # Mengganti st.radio dengan tombol kapsul modern
+    menu = st.segmented_control(
+        "Menu Navigasi",
+        ["Dashboard", "Klasifikasi CT", "Informasi Model"],
+        default="Dashboard",
+        selection_mode="single",
+        width="stretch"
     )
+    # Jaga-jaga jika pengguna mengklik ulang tombol aktif sehingga nilainya None
+    if menu is None:
+        menu = "Dashboard"
 
-    custom_divider()
+    st.divider()
 
-    st.caption("Project Based - Tugas Besar")
-    st.caption("Klasifikasi Citra CT Paru")
-
-    custom_divider()
-
-    st.caption("Model: SVM Linear")
-    st.caption("Class Weight: Balanced")
-
+    # Membungkus keterangan model dalam kotak berbingkai rapi
+    with st.container(border=True):
+        st.markdown("**Spesifikasi Sistem**")
+        st.caption("📌 Project Based - Tugas Besar")
+        st.caption("🧠 Model: SVM Linear")
+        st.caption("⚖️ Class Weight: Balanced")
 
 # ============================================================
 # 5. DASHBOARD
