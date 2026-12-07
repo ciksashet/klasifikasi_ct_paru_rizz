@@ -43,6 +43,17 @@ st.markdown("""
     }
     </style>
 """, unsafe_allow_html=True)
+
+#garis pemisah
+
+def custom_divider():
+    st.markdown(
+        '<hr style="border: none; height: 2px; background: linear-gradient(90deg, #0284C7, transparent); margin: 1.5rem 0;">',
+        unsafe_allow_html=True
+    )
+
+
+custom_divider()
 # ============================================================
 # 2. MEMUAT MODEL
 # ============================================================
@@ -61,10 +72,10 @@ st.title("🫁 LungCT Classifier - Tugas Besar")
 st.caption(
     "Mata Kuliah Simulasi & Pemodelan Fisika")
 st.caption("Sistem Klasifikasi Citra CT Paru Berbasis Web"
-          "Menggunakan Ekstraksi Fitur dan SVM Linear")
+          " Menggunakan Ekstraksi Fitur dan SVM Linear")
           
 
-st.divider()
+custom_divider()
 
 
 # ============================================================
@@ -84,12 +95,12 @@ with st.sidebar:
         ]
     )
 
-    st.divider()
+    custom_divider()
 
     st.caption("Project Based - Tugas Besar")
     st.caption("Klasifikasi Citra CT Paru")
 
-    st.divider()
+    custom_divider()
 
     st.caption("Model: SVM Linear")
     st.caption("Class Weight: Balanced")
@@ -120,7 +131,7 @@ if menu == "Dashboard":
         "0%"
     )
 
-    st.divider()
+    custom_divider()
 
     st.markdown("### Tentang Aplikasi")
 
@@ -152,7 +163,7 @@ if menu == "Dashboard":
     for i, step in enumerate(steps, start=1):
         st.write(f"**{i}.** {step}")
 
-    st.divider()
+    custom_divider()
 
     st.info(
         """
@@ -230,7 +241,7 @@ elif menu == "Klasifikasi CT":
                 f"**Format:** {image.format}"
             )
 
-        st.divider()
+        custom_divider()
 
         # Tombol proses klasifikasi
         if st.button(
@@ -259,7 +270,7 @@ elif menu == "Klasifikasi CT":
                     "Proses klasifikasi berhasil diselesaikan."
                 )
 
-                st.divider()
+                custom_divider()
 
                 # ----------------------------------------
                 # HASIL KLASIFIKASI
@@ -292,7 +303,7 @@ elif menu == "Klasifikasi CT":
                     "klasifikasi eksperimental, bukan diagnosis medis."
                 )
 
-                st.divider()
+                custom_divider()
 
                 # ----------------------------------------
                 # HASIL SEGMENTASI
@@ -337,7 +348,7 @@ elif menu == "Klasifikasi CT":
                     result["component_count"]
                 )
 
-                st.divider()
+                custom_divider()
 
                 # ----------------------------------------
                 # INFORMASI FITUR
@@ -354,7 +365,7 @@ elif menu == "Klasifikasi CT":
                         use_container_width=True
                     )
 
-                st.divider()
+                custom_divider()
 
                 st.info(
                     """
@@ -428,7 +439,7 @@ elif menu == "Informasi Model":
         with col2:
             st.write(value)
 
-    st.divider()
+    custom_divider()
 
     st.markdown("### Tahapan Pengolahan Citra")
 
@@ -449,7 +460,7 @@ elif menu == "Informasi Model":
 
         st.write(f"{i}. {method}")
 
-    st.divider()
+    custom_divider()
 
     st.markdown("### Kategori Klasifikasi")
 
@@ -459,7 +470,7 @@ elif menu == "Informasi Model":
     col2.warning("Benign")
     col3.error("Malignant")
 
-    st.divider()
+    custom_divider()
 
     st.markdown("### Evaluasi Model")
 
@@ -483,7 +494,7 @@ elif menu == "Informasi Model":
         """
     )
 
-    st.divider()
+    custom_divider()
 
     st.warning(
         """
@@ -499,7 +510,7 @@ elif menu == "Informasi Model":
 # 8. FOOTER
 # ============================================================
 
-st.divider()
+custom_divider()
 
 st.caption(
     "LungCT Classifier | Project Based - Klasifikasi Citra CT Paru"
