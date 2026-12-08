@@ -4,15 +4,6 @@ from PIL import Image
 from io import BytesIO
 
 from inference_module import load_model, classify_uploaded_image
-from segmentation import segment_lung, apply_lung_mask
-
-# Melakukan segmentasi
-lung_mask, success, component_count = segment_lung(image)
-
-# Menerapkan mask pada citra
-segmented_image = apply_lung_mask(image, lung_mask)
-
-
 
 #latar belakang
 st.markdown("""
@@ -192,7 +183,9 @@ if menu == "Dashboard":
     custom_divider()
 
    
-
+image = preprocess_image(uploaded_file)
+lung_mask, success, component_count = segment_lung(image)
+segmented_image = apply_lung_mask(image, lung_mask)
 
 # ============================================================
 # 6. KLASIFIKASI CITRA CT
