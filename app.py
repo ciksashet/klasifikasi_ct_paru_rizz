@@ -399,7 +399,7 @@ elif menu == "Klasifikasi CT":
 # 7. INFORMASI MODEL
 # ============================================================
 
-elif menu == "Informasi Model":
+elif menu == "Informasi model":
 
     st.subheader("Informasi model sistem klasifikasi")
 
