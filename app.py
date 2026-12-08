@@ -127,60 +127,60 @@ with st.sidebar:
 # 5. DASHBOARD
 # ============================================================
 
-if menu == "Dashboard":
+# if menu == "Dashboard":
 
-    st.subheader("Dashboard")
+#     st.subheader("Dashboard")
 
-    col1, col2, col3 = st.columns(3)
+#     col1, col2, col3 = st.columns(3)
 
-    col1.metric(
-        "Algoritma",
-        "SVM Linear"
-    )
+#     col1.metric(
+#         "Algoritma",
+#         "SVM Linear"
+#     )
 
-    col2.metric(
-        "Jumlah Kelas",
-        "3"
-    )
+#     col2.metric(
+#         "Jumlah Kelas",
+#         "3"
+#     )
 
-    col3.metric(
-        "Tingkat Noise",
-        "0%"
-    )
+#     col3.metric(
+#         "Tingkat Noise",
+#         "0%"
+#     )
 
-    custom_divider()
+#     custom_divider()
 
-    st.markdown("### Tentang Aplikasi")
+#     st.markdown("### Tentang Aplikasi")
 
-    st.write(
-        """
-        LungCT Classifier merupakan aplikasi prototipe
-        penelitian yang dikembangkan untuk melakukan
-        klasifikasi citra CT paru ke dalam tiga kategori,
-        yaitu Normal, Benign, dan Malignant.
+#     st.write(
+#         """
+#         LungCT Classifier merupakan aplikasi prototipe
+#         penelitian yang dikembangkan untuk melakukan
+#         klasifikasi citra CT paru ke dalam tiga kategori,
+#         yaitu Normal, Benign, dan Malignant.
 
-        Sistem menggunakan tahapan preprocessing citra,
-        segmentasi paru, ekstraksi fitur citra, dan
-        klasifikasi menggunakan algoritma
-        Support Vector Machine (SVM) Linear.
-        """
-    )
+#         Sistem menggunakan tahapan preprocessing citra,
+#         segmentasi paru, ekstraksi fitur citra, dan
+#         klasifikasi menggunakan algoritma
+#         Support Vector Machine (SVM) Linear.
+#         """
+#     )
 
-    st.markdown("### Alur Pengolahan Citra")
+#     st.markdown("### Alur Pengolahan Citra")
 
-    steps = [
-        "Upload citra CT paru",
-        "Preprocessing citra (grayscale, resize, normalisasi)",
-        "Segmentasi paru",
-        "Ekstraksi 34 fitur citra",
-        "Klasifikasi menggunakan SVM Linear Balanced",
-        "Menampilkan hasil klasifikasi"
-    ]
+#     steps = [
+#         "Upload citra CT paru",
+#         "Preprocessing citra (grayscale, resize, normalisasi)",
+#         "Segmentasi paru",
+#         "Ekstraksi 34 fitur citra",
+#         "Klasifikasi menggunakan SVM Linear Balanced",
+#         "Menampilkan hasil klasifikasi"
+#     ]
 
-    for i, step in enumerate(steps, start=1):
-        st.write(f"**{i}.** {step}")
+#     for i, step in enumerate(steps, start=1):
+#         st.write(f"**{i}.** {step}")
 
-    custom_divider()
+#     custom_divider()
 
    
 
