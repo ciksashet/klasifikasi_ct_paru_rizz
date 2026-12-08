@@ -339,7 +339,7 @@ elif menu == "Klasifikasi CT":
                         clamp=True
                     )
 
-                    with col3:
+                with col3:
                 
                     st.markdown("#### Lung Mask")
                 
