@@ -19,7 +19,7 @@ st.markdown("""
 
     /* Membuat header atas transparan agar menyatu dengan latar */
     [data-testid="stHeader"] {
-        background-color: rgba(0, 0, 0, 0);
+        background-color: rgba(189, 100, 158, 0);
     }
     </style>
 """, unsafe_allow_html=True)
@@ -86,7 +86,7 @@ def get_model():
 # 3. HEADER
 # ============================================================
 
-st.title("🫁 LungCT Classifier - Tugas Besar")
+st.title("Sistem Klasifikasi Citra CT Paru - Tugas Besar")
 
 st.caption(
     "Mata Kuliah Simulasi & Pemodelan Fisika")
