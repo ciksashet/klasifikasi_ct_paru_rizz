@@ -347,7 +347,7 @@ elif menu == "Klasifikasi CT":
                     st.image(
                         result["lung_mask"],
                         use_container_width=True,
-                        clamp=True
+                        #clamp=True
                     )
 
                 st.write(
