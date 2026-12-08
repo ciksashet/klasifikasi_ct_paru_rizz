@@ -465,8 +465,9 @@ elif menu == "Informasi model klasifikasi":
     custom_divider()
 
     st.markdown(
-        "### data evaluasi model klasifikasi splitting data 80:20 (data uji 240 irisan data"
-        "### data evaluasi model dengan splitting data 80:20 (71 Dataset pasien vs. 18 Dataset Pasien",
+        "### data evaluasi model klasifikasi splitting data 80:20 (data uji 240 irisan data)"
+        
+        "data evaluasi model dengan splitting data 80:20 (71 Dataset pasien vs. 18 Dataset Pasien)",
                )
 
     col1, col2 = st.columns(2)
