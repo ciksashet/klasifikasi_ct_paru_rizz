@@ -352,7 +352,7 @@ elif menu == "Klasifikasi CT":
 
                     st.image(
                         mask_display,
-                        caption = "Lung mask",
+                        caption = "Lung Mask",
                         clamp=True
                     )
                 
