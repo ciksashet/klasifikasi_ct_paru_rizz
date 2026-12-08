@@ -105,7 +105,7 @@ with st.sidebar:
     # Mengganti st.radio dengan tombol kapsul modern
     menu = st.segmented_control(
         "Menu Navigasi",
-        ["Dashboard", "Klasifikasi CT", "Informasi Model"],
+        ["Dashboard", "Klasifikasi CT", "Informasi model klasifikasi"],
         default="Dashboard",
         selection_mode="single",
         width="stretch"
@@ -231,7 +231,7 @@ elif menu == "Klasifikasi CT":
 
         with col2:
 
-            st.markdown("#### Informasi Citra")
+            st.markdown("#### detail citra")
 
             st.write(f"**Nama file:** {uploaded_file.name}")
 
@@ -252,7 +252,7 @@ elif menu == "Klasifikasi CT":
 
         # Tombol proses klasifikasi
         if st.button(
-            "🔍 Proses Citra",
+            "Classify this image",
             type="primary",
             use_container_width=True
         ):
@@ -260,7 +260,7 @@ elif menu == "Klasifikasi CT":
             try:
 
                 with st.spinner(
-                    "Sedang memproses citra CT..."
+                    "Sedang memproses...."
                 ):
 
                     # Memuat model dan daftar fitur
@@ -283,7 +283,7 @@ elif menu == "Klasifikasi CT":
                 # HASIL KLASIFIKASI
                 # ----------------------------------------
 
-                st.markdown("### Hasil Klasifikasi")
+                st.markdown("### Hasil klasifikasi")
 
                 prediction = result["prediction"]
 
@@ -293,21 +293,21 @@ elif menu == "Klasifikasi CT":
                         f"**Hasil prediksi: {prediction}**"
                     )
 
-                elif prediction == "Benign":
+                elif prediction == "Jinak":
 
                     st.warning(
                         f"**Hasil prediksi: {prediction}**"
                     )
 
-                elif prediction == "Malignant":
+                elif prediction == "Ganas":
 
                     st.error(
                         f"**Hasil prediksi: {prediction}**"
                     )
 
                 st.caption(
-                    "Hasil ini merupakan keluaran model "
-                    "klasifikasi eksperimental, bukan diagnosis medis."
+                    "hasil pre-trained svm "
+                
                 )
 
                 custom_divider()
@@ -401,7 +401,7 @@ elif menu == "Klasifikasi CT":
 
 elif menu == "Informasi Model":
 
-    st.subheader("Informasi Model Klasifikasi")
+    st.subheader("Informasi model sistem klasifikasi")
 
     st.markdown("### Algoritma")
 
@@ -416,13 +416,8 @@ elif menu == "Informasi Model":
     st.markdown("### Konfigurasi Model")
 
     model_information = {
-        "Algoritma": "Support Vector Machine",
+        "Algoritma": "pre-trained support vector machine (SVM)",
         "Kernel": "Linear",
-        "Strategi Multikelas": "One-vs-One",
-        "Parameter C": "1.0",
-        "Class Weight": "Balanced",
-        "Jumlah Fitur": "34",
-        "Data Pelatihan": "Noise 0%",
         "Jumlah Kelas": "3"
     }
 
@@ -438,7 +433,7 @@ elif menu == "Informasi Model":
 
     custom_divider()
 
-    st.markdown("### Tahapan Pengolahan Citra")
+    st.markdown("### Tahapan pengolahan citra untuk klasifikasi")
 
     methods = [
         "Preprocessing citra grayscale",
@@ -459,7 +454,7 @@ elif menu == "Informasi Model":
 
     custom_divider()
 
-    st.markdown("### Kategori Klasifikasi")
+    st.markdown("### Kategori kelas dari klasifikasi")
 
     col1, col2, col3 = st.columns(3)
 
@@ -469,17 +464,20 @@ elif menu == "Informasi Model":
 
     custom_divider()
 
-    st.markdown("### Evaluasi Model")
+    st.markdown(
+        "### data evaluasi model klasifikasi splitting data 80:20 (data uji 240 irisan data"
+        "### data evaluasi model dengan splitting data 80:20 (71 Dataset pasien vs. 18 Dataset Pasien",
+               )
 
     col1, col2 = st.columns(2)
 
     col1.metric(
-        "Akurasi Tingkat Citra",
+        "Akurasi tingkat citra",
         "90,83%"
     )
 
     col2.metric(
-        "Akurasi Tingkat Pasien",
+        "Akurasi tingkat pasien",
         "94,44%"
     )
 
