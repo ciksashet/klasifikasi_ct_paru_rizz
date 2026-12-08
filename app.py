@@ -4,6 +4,15 @@ from PIL import Image
 from io import BytesIO
 
 from inference_module import load_model, classify_uploaded_image
+from segmentation import segment_lung, apply_lung_mask
+
+# Melakukan segmentasi
+lung_mask, success, component_count = segment_lung(image)
+
+# Menerapkan mask pada citra
+segmented_image = apply_lung_mask(image, lung_mask)
+
+
 
 #latar belakang
 st.markdown("""
@@ -344,9 +353,7 @@ elif menu == "Klasifikasi CT":
 
                     st.markdown("#### Lung Mask")
 
-                    mask_display = (
-                    lung_mask.astype(np.uint8) * 255
-                    )
+                    mask_display = lung_mask.astype(np.uint8) * 255
 
                     # mask_display = (np.array(result["lung_mask"]) > 0).astype(np.uint8) * 255
 
