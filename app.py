@@ -344,13 +344,18 @@ elif menu == "Klasifikasi CT":
 
                     st.markdown("#### Lung Mask")
 
+                    mask_display = (
+                    lung_mask.astype(np.uint8) * 255
+                    )
+
                     # mask_display = (np.array(result["lung_mask"]) > 0).astype(np.uint8) * 255
 
                     st.image(
-                        result["lung_mask"],
-                        use_container_width=True,
+                        mask_display,
+                        caption = "Lung mask",
                         clamp=True
                     )
+                
 
                 st.write(
                     "**Jumlah komponen segmentasi:**",
