@@ -193,11 +193,11 @@ elif menu == "Klasifikasi CT":
 
     st.subheader("Klasifikasi citra CT paru")
 
-    st.write(
-        "Unggah citra CT paru untuk dilakukan "
-        "preprocessing, segmentasi, ekstraksi fitur, "
-        "dan klasifikasi menggunakan model SVM."
-    )
+    # st.write(
+    #     "Unggah citra CT paru untuk dilakukan "
+    #     "preprocessing, segmentasi, ekstraksi fitur, "
+    #     "dan klasifikasi menggunakan model SVM."
+    # )
 
     uploaded_file = st.file_uploader(
         "Unggah citra CT paru",
@@ -383,16 +383,15 @@ elif menu == "Klasifikasi CT":
                 st.warning(
                     """
                     Periksa kembali format citra, keberhasilan
-                    segmentasi, kesesuaian fitur, serta file
-                    model yang digunakan.
+                    segmentasi, kesesuaian fitur.
                     """
                 )
 
-    else:
+    #else:
 
-        st.info(
-            "Silakan unggah citra CT paru terlebih dahulu."
-        )
+        #st.info(
+           # "Silakan unggah citra CT paru terlebih dahulu."
+      #  )
 
 
 # ============================================================
