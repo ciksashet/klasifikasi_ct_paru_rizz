@@ -339,22 +339,18 @@ elif menu == "Klasifikasi CT":
                         clamp=True
                     )
 
-                with col3:
-
+                    with col3:
+                
                     st.markdown("#### Lung Mask")
-
-                    image = preprocess_image(uploaded_file)
-                    lung_mask, success, component_count = segment_lung(image)
-                    segmented_image = apply_lung_mask(image, lung_mask)
-
-
-                    mask_display = lung_mask.astype(np.uint8) * 255
-
-                    # mask_display = (np.array(result["lung_mask"]) > 0).astype(np.uint8) * 255
-
+                
+                    mask_display = (
+                        np.array(result["lung_mask"]) > 0
+                    ).astype(np.uint8) * 255
+                
                     st.image(
                         mask_display,
-                        caption = "Lung Mask",
+                        caption="Lung Mask",
+                        use_container_width=True,
                         clamp=True
                     )
                 
