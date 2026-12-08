@@ -292,13 +292,13 @@ elif menu == "Klasifikasi CT":
                         f"**Hasil prediksi: {prediction}**"
                     )
 
-                elif prediction == "Jinak":
+                elif prediction == "Benign":
 
                     st.warning(
                         f"**Hasil prediksi: {prediction}**"
                     )
 
-                elif prediction == "Ganas":
+                elif prediction == "Malignant":
 
                     st.error(
                         f"**Hasil prediksi: {prediction}**"
