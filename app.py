@@ -31,7 +31,7 @@ st.markdown("""
 
 st.set_page_config(
     page_title="LungCT Classifier by Rizal",
-    page_icon="🫁",
+    #page_icon="🫁",
     layout="wide"
 )
 
@@ -191,7 +191,7 @@ if menu == "Dashboard":
 
 elif menu == "Klasifikasi CT":
 
-    st.subheader("Klasifikasi Citra CT Paru")
+    st.subheader("Klasifikasi citra CT paru")
 
     st.write(
         "Unggah citra CT paru untuk dilakukan "
@@ -221,7 +221,7 @@ elif menu == "Klasifikasi CT":
 
         with col1:
 
-            st.markdown("#### Citra Input")
+            st.markdown("#### Citra input")
 
             st.image(
                 image,
