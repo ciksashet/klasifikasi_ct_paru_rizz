@@ -183,9 +183,6 @@ if menu == "Dashboard":
     custom_divider()
 
    
-image = preprocess_image(uploaded_file)
-lung_mask, success, component_count = segment_lung(image)
-segmented_image = apply_lung_mask(image, lung_mask)
 
 # ============================================================
 # 6. KLASIFIKASI CITRA CT
@@ -345,6 +342,11 @@ elif menu == "Klasifikasi CT":
                 with col3:
 
                     st.markdown("#### Lung Mask")
+
+                    image = preprocess_image(uploaded_file)
+                    lung_mask, success, component_count = segment_lung(image)
+                    segmented_image = apply_lung_mask(image, lung_mask)
+
 
                     mask_display = lung_mask.astype(np.uint8) * 255
 
