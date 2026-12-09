@@ -68,7 +68,7 @@ st.markdown("""
 
 def custom_divider():
     st.markdown(
-        '<hr style="border: none; height: 2px; background: linear-gradient(90deg, #BD649E, transparent); margin: 1.5rem 0;">',
+        '<hr style="border: none; height: 2px; background: linear-gradient(90deg, #9E4408, transparent); margin: 1.5rem 0;">',
         unsafe_allow_html=True
     )
 
@@ -190,7 +190,7 @@ div[data-testid="stImage"] img {
 
 /* Mengubah tepian (border) dan latar area unggah file (File Uploader) */
 [data-testid="stFileUploaderDropzone"] {
-    border: 2px dashed #0284C7 !important; /* Ganti 'dashed' dengan 'solid' jika ingin garis lurus */
+    border: 2px solid #9E4408 !important; /* Ganti 'dashed' dengan 'solid' jika ingin garis lurus */
     border-radius: 14px !important;
     background-color: rgba(2, 132, 199, 0.04) !important;
     transition: all 0.25s ease-in-out;
