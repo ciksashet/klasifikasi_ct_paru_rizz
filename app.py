@@ -27,6 +27,7 @@ st.markdown("""
 
 
 #Sidebar
+st.markdown("""
 /* 1. Warna dasar metallic silver pada Sidebar */
 [data-testid="stSidebar"] {
     background: linear-gradient(
@@ -89,6 +90,32 @@ st.markdown("""
     border-radius: 12px;
 }
 
+/* --- AKHIR SIDEBAR SILVER --- */
+
+/* Kartu metric */
+div[data-testid="stMetric"] {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Tombol utama */
+div.stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Gambar hasil segmentasi */
+div[data-testid="stImage"] img {
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+</style>
+""", unsafe_allow_html=True)
 
 # ============================================================
 # 1. KONFIGURASI APLIKASI
