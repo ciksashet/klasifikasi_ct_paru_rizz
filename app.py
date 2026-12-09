@@ -119,9 +119,9 @@ with st.sidebar:
     # Membungkus keterangan model dalam kotak berbingkai rapi
     with st.container(border=True):
         st.markdown("**Spesifikasi Sistem**")
-        st.caption("📌 Project Based - Tugas Besar")
-        st.caption("📌 Model: SVM Linear")
-        st.caption("📌 Class Weight: Balanced")
+        st.caption(" Project Based - Tugas Besar")
+        st.caption(" Model: SVM Linear")
+        st.caption(" Class Weight: Balanced")
 
 # ============================================================
 # 5. DASHBOARD
