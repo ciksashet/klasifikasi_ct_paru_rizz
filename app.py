@@ -185,6 +185,36 @@ div[data-testid="stImage"] img {
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.15);
 }
+
+/* Tepian border*/
+
+/* Mengubah tepian (border) dan latar area unggah file (File Uploader) */
+[data-testid="stFileUploaderDropzone"] {
+    border: 2px dashed #0284C7 !important; /* Ganti 'dashed' dengan 'solid' jika ingin garis lurus */
+    border-radius: 14px !important;
+    background-color: rgba(2, 132, 199, 0.04) !important;
+    transition: all 0.25s ease-in-out;
+}
+
+/* Efek saat kursor diarahkan (hover) atau saat file diseret ke dalam kotak */
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: #BD649E !important;
+    background-color: rgba(189, 100, 158, 0.07) !important;
+    box-shadow: 0 4px 16px rgba(189, 100, 158, 0.15);
+}
+
+/* Mengubah tepian tombol "Upload" kecil di dalamnya */
+[data-testid="stFileUploaderDropzone"] button {
+    border: 1px solid #0284C7 !important;
+    border-radius: 8px !important;
+    color: #0284C7 !important;
+    transition: all 0.2s ease-in-out;
+}
+
+[data-testid="stFileUploaderDropzone"] button:hover {
+    background-color: #0284C7 !important;
+    color: #ffffff !important;
+}
 </style>
 """)
 
