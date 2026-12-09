@@ -100,8 +100,20 @@ custom_divider()
 # ============================================================
 
 #Sidebar
-st.markdown("""
-/* 1. Warna dasar metallic silver pada Sidebar */
+st.html("""
+<style>
+[data-testid="stAppViewContainer"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%230284C7' fill-opacity='0.08' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3Cpath fill='%230284C7' fill-opacity='0.14' d='M0,256L60,245.3C120,235,240,213,360,213.3C480,213,600,235,720,245.3C840,256,960,256,1080,234.7C1200,213,1320,171,1380,149.3L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% auto;
+    background-attachment: fixed;
+}
+
+[data-testid="stHeader"] {
+    background-color: rgba(189, 100, 158, 0);
+}
+
 [data-testid="stSidebar"] {
     background: linear-gradient(
         135deg,
@@ -112,13 +124,12 @@ st.markdown("""
         #9da2aa 85%,
         #d8dce2 100%
     );
-    border-right: 1px solid rgba(255, 255, 255, 0.8);
+    border-right: 1px solid rgba(255, 255, 255, 0.85);
     box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
     overflow: hidden;
     position: relative;
 }
 
-/* 2. Lapisan animasi kilauan cahaya menyapu (Shimmer) */
 [data-testid="stSidebar"]::before {
     content: "";
     position: absolute;
@@ -134,24 +145,16 @@ st.markdown("""
     );
     transform: skewX(-20deg);
     animation: kilauSilver 4.5s infinite ease-in-out;
-    pointer-events: none; /* Agar tombol & menu di sidebar tetap bisa diklik */
+    pointer-events: none;
     z-index: 1;
 }
 
-/* 3. Keyframes pergerakan kilauan */
 @keyframes kilauSilver {
-    0% {
-        left: -150%;
-    }
-    50% {
-        left: 150%;
-    }
-    100% {
-        left: 150%;
-    }
+    0% { left: -150%; }
+    50% { left: 150%; }
+    100% { left: 150%; }
 }
 
-/* 4. Penyesuaian warna teks & kontainer di dalam sidebar agar tetap terbaca jelas */
 [data-testid="stSidebar"] * {
     color: #1e242b !important;
 }
@@ -163,9 +166,6 @@ st.markdown("""
     border-radius: 12px;
 }
 
-/* --- AKHIR SIDEBAR SILVER --- */
-
-/* Kartu metric */
 div[data-testid="stMetric"] {
     background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -174,7 +174,6 @@ div[data-testid="stMetric"] {
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
 }
 
-/* Tombol utama */
 div.stButton > button {
     border-radius: 10px;
     font-weight: 600;
@@ -182,14 +181,12 @@ div.stButton > button {
     transition: all 0.2s ease-in-out;
 }
 
-/* Gambar hasil segmentasi */
 div[data-testid="stImage"] img {
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.15);
 }
 </style>
-""", unsafe_allow_html=True)
-
+""")
 
 
 
