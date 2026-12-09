@@ -215,6 +215,40 @@ div[data-testid="stImage"] img {
     background-color: #0284C7 !important;
     color: #ffffff !important;
 }
+
+/* WARNA KOTAK*/
+
+/* 1. Mengubah warna kotak st.success (Hijau -> contoh: Biru Teal / Cyan) */
+div[data-testid="stAlert"]:has(div[data-testid="stMarkdownContainer"]) {
+    border-radius: 12px !important;
+}
+
+/* Target khusus st.success (Hijau) */
+div[data-testid="stNotification"][kind="success"],
+div[data-testid="stAlert"] div[role="alert"]:has(svg[data-testid="stAlertSuccessIcon"]),
+div[data-testid="stAlert"]:has(svg[aria-label="Success"]) {
+    background-color: rgba(2, 132, 199, 0.12) !important;
+    border: 1px solid #0284C7 !important;
+    color: #0369A1 !important;
+}
+
+/* Target khusus st.warning (Kuning -> contoh: Oranye Hangat) */
+div[data-testid="stNotification"][kind="warning"],
+div[data-testid="stAlert"] div[role="alert"]:has(svg[data-testid="stAlertWarningIcon"]),
+div[data-testid="stAlert"]:has(svg[aria-label="Warning"]) {
+    background-color: rgba(234, 88, 12, 0.12) !important;
+    border: 1px solid #EA580C !important;
+    color: #9A3412 !important;
+}
+
+/* Target khusus st.error (Merah -> contoh: Ungu Magenta / Crimson) */
+div[data-testid="stNotification"][kind="error"],
+div[data-testid="stAlert"] div[role="alert"]:has(svg[data-testid="stAlertErrorIcon"]),
+div[data-testid="stAlert"]:has(svg[aria-label="Error"]) {
+    background-color: rgba(190, 18, 60, 0.12) !important;
+    border: 1px solid #BE123C !important;
+    color: #9F1239 !important;
+}
 </style>
 """)
 
@@ -396,7 +430,7 @@ if menu == "Klasifikasi CT":
                     )
 
                 st.success(
-                    "Proses klasifikasi berhasil diselesaikan."
+                    "Proses klasifikasi telah diselesaikan."
                 )
 
                 custom_divider()
