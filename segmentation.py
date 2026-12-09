@@ -5,7 +5,6 @@ import pandas as pd
 from pathlib import Path
 from scipy import ndimage
 from skimage.measure import label, regionprops
-from skimage.filters import threshold_otsu
 
 
 # ============================================================
@@ -21,7 +20,9 @@ OUTPUT_ROOT = BASE_PROJECT / "Segmented_Lung_CT"
 
 NOISE_LEVELS = [0, 5, 10, 20]
 
-# Ambang segmentasi dihitung otomatis menggunakan metode Otsu
+# Parameter segmentasi
+BODY_THRESHOLD = 0.05
+LUNG_THRESHOLD = 0.45
 
 MIN_LUNG_AREA = 100
 
@@ -74,16 +75,8 @@ def keep_largest_component(binary_mask):
 
 def extract_body_mask(image):
 
-    # Menghitung ambang Otsu dari histogram intensitas citra
-    finite_pixels = image[np.isfinite(image)]
-
-    if finite_pixels.size == 0:
-        return np.zeros_like(image, dtype=bool)
-
-    body_threshold = threshold_otsu(finite_pixels)
-
-    # Memisahkan tubuh dari background menggunakan ambang Otsu
-    body_candidate = np.isfinite(image) & (image > body_threshold)
+    # Threshold untuk memisahkan tubuh dari background
+    body_candidate = image > BODY_THRESHOLD
 
     # Menghilangkan komponen kecil
     body_candidate = ndimage.binary_opening(
@@ -124,25 +117,12 @@ def segment_lung(image):
         return empty_mask, False, 0
 
     # --------------------------------------------------------
-    # B. Thresholding area paru-paru menggunakan Otsu
+    # B. Thresholding area paru-paru
     # --------------------------------------------------------
 
-    # Ambang Otsu dihitung hanya dari piksel di dalam body mask,
-    # sehingga histogram background tidak memengaruhi ambang paru.
-    body_pixels = image[body_mask]
-    body_pixels = body_pixels[np.isfinite(body_pixels)]
-
-    if body_pixels.size == 0:
-        empty_mask = np.zeros_like(image, dtype=bool)
-        return empty_mask, False, 0
-
-    lung_threshold = threshold_otsu(body_pixels)
-
-    # Area paru memiliki intensitas lebih rendah daripada jaringan
     lung_candidate = (
         body_mask &
-        np.isfinite(image) &
-        (image < lung_threshold)
+        (image < LUNG_THRESHOLD)
     )
 
     # --------------------------------------------------------
