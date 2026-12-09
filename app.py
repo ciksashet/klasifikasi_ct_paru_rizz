@@ -5,7 +5,7 @@ from io import BytesIO
 
 from inference_module import load_model, classify_uploaded_image
 
-#latar belakang
+#kustomisasi warna
 st.markdown("""
     <style>
     /* Menambahkan latar belakang gelombang SVG di area utama */
@@ -23,6 +23,71 @@ st.markdown("""
     }
     </style>
 """, unsafe_allow_html=True)
+
+
+
+#Sidebar
+/* 1. Warna dasar metallic silver pada Sidebar */
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        135deg,
+        #b8bcc2 0%,
+        #e2e5e9 25%,
+        #ffffff 45%,
+        #c5c9d0 65%,
+        #9da2aa 85%,
+        #d8dce2 100%
+    );
+    border-right: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    position: relative;
+}
+
+/* 2. Lapisan animasi kilauan cahaya menyapu (Shimmer) */
+[data-testid="stSidebar"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 30%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0) 70%
+    );
+    transform: skewX(-20deg);
+    animation: kilauSilver 4.5s infinite ease-in-out;
+    pointer-events: none; /* Agar tombol & menu di sidebar tetap bisa diklik */
+    z-index: 1;
+}
+
+/* 3. Keyframes pergerakan kilauan */
+@keyframes kilauSilver {
+    0% {
+        left: -150%;
+    }
+    50% {
+        left: 150%;
+    }
+    100% {
+        left: 150%;
+    }
+}
+
+/* 4. Penyesuaian warna teks & kontainer di dalam sidebar agar tetap terbaca jelas */
+[data-testid="stSidebar"] * {
+    color: #1e242b !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border-radius: 12px;
+}
 
 
 # ============================================================
@@ -120,8 +185,8 @@ with st.sidebar:
     with st.container(border=True):
         st.markdown("**Spesifikasi Sistem**")
         st.caption(" Project Based - Tugas Besar")
+        st.caption(" Rizal Ahmad Firdaus (M0223066)")
         st.caption(" Model: SVM Linear")
-        st.caption(" Class Weight: Balanced")
 
 # ============================================================
 # 5. DASHBOARD
@@ -443,7 +508,7 @@ elif menu == "Informasi model klasifikasi":
         "Preprocessing citra grayscale",
         "Resize citra menjadi 256 × 256 piksel",
         "Normalisasi intensitas citra",
-        "Segmentasi menggunakan thresholding dan operasi morfologi",
+        "Segmentasi menggunakan otsu thresholding dan operasi morfologi",
         "Ekstraksi First-Order Statistical Features (12 fitur)",
         "Ekstraksi Gray-Level Co-occurrence Matrix / GLCM (6 fitur)",
         "Ekstraksi Local Binary Pattern / LBP (10 fitur)",
