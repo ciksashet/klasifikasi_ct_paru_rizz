@@ -55,7 +55,7 @@ df = pd.read_csv(FEATURE_FILE)
 
 # Menggunakan data tanpa noise
 df = df[df["noise_level"] == 0].copy()
-
+df = df.replace([np.inf, -np.inf], np.nan)
 print("Jumlah data noise 0%:", len(df))
 print("Jumlah pasien:", df["patient_id"].nunique())
 
@@ -235,6 +235,7 @@ deployment_model = Pipeline([
     ("classifier", SVC(
         kernel="linear",
         C=1.0,
+        class_weight="balanced",  # Wajib sama dengan model evaluasi!
         decision_function_shape="ovo",
         random_state=RANDOM_STATE
     ))
@@ -242,15 +243,8 @@ deployment_model = Pipeline([
 
 deployment_model.fit(X, y)
 
-joblib.dump(
-    deployment_model,
-    MODEL_DIR / "svm_model.joblib"
-)
-
-joblib.dump(
-    feature_columns,
-    MODEL_DIR / "feature_columns.joblib"
-)
+joblib.dump(deployment_model, MODEL_DIR / "svm_model.joblib")
+joblib.dump(feature_columns, MODEL_DIR / "feature_columns.joblib")
 
 print("\n======================================")
 print("MODEL BERHASIL DISIMPAN")
