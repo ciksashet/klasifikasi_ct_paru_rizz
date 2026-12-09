@@ -198,7 +198,7 @@ div[data-testid="stImage"] img {
 
 /* Efek saat kursor diarahkan (hover) atau saat file diseret ke dalam kotak */
 [data-testid="stFileUploaderDropzone"]:hover {
-    border-color: #BD649E !important;
+    border-color: #07ED63 !important;
     background-color: rgba(189, 100, 158, 0.07) !important;
     box-shadow: 0 4px 16px rgba(189, 100, 158, 0.15);
 }
