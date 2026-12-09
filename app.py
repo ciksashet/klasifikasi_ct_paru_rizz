@@ -25,6 +25,16 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+# ============================================================
+# 1. KONFIGURASI APLIKASI
+# ============================================================
+
+st.set_page_config(
+    page_title="LungCT Classifier by Rizal",
+    #page_icon="🫁",
+    layout="wide"
+)
+
 
 #Sidebar
 st.markdown("""
@@ -117,15 +127,6 @@ div[data-testid="stImage"] img {
 </style>
 """, unsafe_allow_html=True)
 
-# ============================================================
-# 1. KONFIGURASI APLIKASI
-# ============================================================
-
-st.set_page_config(
-    page_title="LungCT Classifier by Rizal",
-    #page_icon="🫁",
-    layout="wide"
-)
 
 # KUSTOM CSS
 st.markdown("""
