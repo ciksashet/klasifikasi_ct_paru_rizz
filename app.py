@@ -36,6 +36,69 @@ st.set_page_config(
 )
 
 
+# KUSTOM CSS
+st.markdown("""
+    <style>
+    /* Mengubah tampilan kartu metric agar lebih menonjol */
+    div[data-testid="stMetric"] {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Membuat tombol utama lebih membulat dan modern */
+    div.stButton > button {
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.6rem 1.2rem;
+        transition: all 0.2s ease-in-out;
+    }
+
+    /* Mengubah gaya gambar hasil segmentasi agar sudutnya melengkung */
+    div[data-testid="stImage"] img {
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+#garis pemisah
+
+def custom_divider():
+    st.markdown(
+        '<hr style="border: none; height: 2px; background: linear-gradient(90deg, #BD649E, transparent); margin: 1.5rem 0;">',
+        unsafe_allow_html=True
+    )
+
+
+custom_divider()
+# ============================================================
+# 2. MEMUAT MODEL
+# ============================================================
+
+@st.cache_resource
+def get_model():
+    return load_model()
+
+
+# ============================================================
+# 3. HEADER
+# ============================================================
+
+st.title("Sistem Klasifikasi Citra CT Paru - Tugas Besar")
+
+st.caption(
+    "Mata Kuliah Simulasi & Pemodelan Fisika")
+          
+custom_divider()
+
+
+# ============================================================
+# 4. SIDEBAR NAVIGASI
+# ============================================================
+
 #Sidebar
 st.markdown("""
 /* 1. Warna dasar metallic silver pada Sidebar */
@@ -128,68 +191,8 @@ div[data-testid="stImage"] img {
 """, unsafe_allow_html=True)
 
 
-# KUSTOM CSS
-st.markdown("""
-    <style>
-    /* Mengubah tampilan kartu metric agar lebih menonjol */
-    div[data-testid="stMetric"] {
-        background-color: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 15px 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
-    }
-
-    /* Membuat tombol utama lebih membulat dan modern */
-    div.stButton > button {
-        border-radius: 10px;
-        font-weight: 600;
-        padding: 0.6rem 1.2rem;
-        transition: all 0.2s ease-in-out;
-    }
-
-    /* Mengubah gaya gambar hasil segmentasi agar sudutnya melengkung */
-    div[data-testid="stImage"] img {
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    </style>
-""", unsafe_allow_html=True)
-
-#garis pemisah
-
-def custom_divider():
-    st.markdown(
-        '<hr style="border: none; height: 2px; background: linear-gradient(90deg, #BD649E, transparent); margin: 1.5rem 0;">',
-        unsafe_allow_html=True
-    )
 
 
-custom_divider()
-# ============================================================
-# 2. MEMUAT MODEL
-# ============================================================
-
-@st.cache_resource
-def get_model():
-    return load_model()
-
-
-# ============================================================
-# 3. HEADER
-# ============================================================
-
-st.title("Sistem Klasifikasi Citra CT Paru - Tugas Besar")
-
-st.caption(
-    "Mata Kuliah Simulasi & Pemodelan Fisika")
-          
-custom_divider()
-
-
-# ============================================================
-# 4. SIDEBAR NAVIGASI
-# ============================================================
 with st.sidebar:
     st.markdown("## LungCT")
     st.caption("Sistem Klasifikasi Citra CT Paru")
