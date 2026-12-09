@@ -105,7 +105,7 @@ with st.sidebar:
     # Mengganti st.radio dengan tombol kapsul modern
     menu = st.segmented_control(
         "Menu Navigasi",
-        ["Dashboard", "Klasifikasi CT", "Informasi model klasifikasi"],
+        ["Klasifikasi CT", "Informasi model klasifikasi"],
         default="Dashboard",
         selection_mode="single",
         width="stretch"
