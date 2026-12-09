@@ -106,13 +106,13 @@ with st.sidebar:
     menu = st.segmented_control(
         "Menu Navigasi",
         ["Klasifikasi CT", "Informasi model klasifikasi"],
-        default="Dashboard",
+        default="Klasifikasi CT",
         selection_mode="single",
         width="stretch"
     )
     # Jaga-jaga jika pengguna mengklik ulang tombol aktif sehingga nilainya None
     if menu is None:
-        menu = "Dashboard"
+        menu = "Klasifikasi CT"
 
     st.divider()
 
@@ -188,7 +188,7 @@ with st.sidebar:
 # 6. KLASIFIKASI CITRA CT
 # ============================================================
 
-elif menu == "Klasifikasi CT":
+if menu == "Klasifikasi CT":
 
     st.subheader("Klasifikasi citra CT paru")
 
